@@ -1,0 +1,90 @@
+# OS-level self-checks (no instance tree required).
+name: os-selfcheck
+
+on:
+  push:
+    paths:
+      - "hq/hq-tools/**"
+      - "forge/schemas/**"
+      - "foundry/schemas/**"
+      - "oaw.os.yaml"
+      - "templates/instance/**"
+      - ".github/workflows/os-selfcheck.yml"
+  pull_request:
+    paths:
+      - "hq/hq-tools/**"
+      - "forge/schemas/**"
+      - "foundry/schemas/**"
+      - "oaw.os.yaml"
+      - "templates/instance/**"
+      - ".github/workflows/os-selfcheck.yml"
+  workflow_dispatch:
+
+jobs:
+  selfcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python deps
+        run: python -m pip install --upgrade pip && pip install pyyaml jsonschema
+      - name: Discover roots
+        run: python hq/hq-tools/lib/paths.py
+      - name: Mediation + cast-constraint selfcheck
+        run: python hq/hq-tools/control-plane/placement/examples/selfcheck.py
+      - name: Track B/C skip without instance
+        run: |
+          python hq/hq-tools/control-plane/deploy/examples/selfcheck.py
+          python hq/hq-tools/control-plane/deploy/examples/selfcheck-track-c.py
+      - name: Compileall
+        run: python -m compileall -q hq foundry forge
+      - name: Generalization leakage guard
+        run: python hq/hq-tools/scripts/check-generalization.py
+      - name: JSON Schema validate schemas and testdata
+        run: |
+          python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          import jsonschema
+          root = Path(".")
+          drafts = jsonschema.Draft202012Validator
+
+          def load(p):
+              return json.loads(Path(p).read_text(encoding="utf-8"))
+
+          pairs = [
+              ("foundry/schemas/cast.schema.json", [
+                  "hq/hq-tools/testdata/foundry/ops/casts/oaw-employee-cast.json",
+                  "hq/hq-tools/testdata/foundry/ops/casts/oaw-hqops-cast.json",
+              ]),
+              ("forge/schemas/forged-agent-definition.schema.json", [
+                  "hq/hq-tools/testdata/forge/ops/agents-forged/baseline/forged-agent.json",
+                  "hq/hq-tools/testdata/forge/ops/agents-forged/hqops/forged-agent.json",
+              ]),
+              ("hq/hq-tools/schemas/deployment-request.schema.json", [
+                  "hq/hq-tools/control-plane/placement/examples/deployment-request.baseline-field-openclaw.json",
+                  "hq/hq-tools/control-plane/placement/examples/deployment-request.baseline-field-hermes.json",
+                  "hq/hq-tools/control-plane/placement/examples/deployment-request.hqops-cursor.json",
+              ]),
+              ("hq/hq-tools/schemas/deployment-provider.schema.json", [
+                  "hq/hq-tools/deployment-providers/managed-infra/provider.json",
+                  "hq/hq-tools/deployment-providers/git-kit-issued/provider.json",
+              ]),
+          ]
+          # Schema documents themselves must parse as objects
+          schema_files = list((root / "foundry/schemas").glob("*.json"))
+          schema_files += list((root / "forge/schemas").glob("*.json"))
+          schema_files += list((root / "hq/hq-tools/schemas").glob("*.json"))
+          for sf in schema_files:
+              drafts.check_schema(load(sf))
+              print(f"PASS schema {sf}")
+          for schema_path, instances in pairs:
+              schema = load(schema_path)
+              validator = drafts(schema)
+              for inst_path in instances:
+                  validator.validate(load(inst_path))
+                  print(f"PASS instance {inst_path}")
+          print("all schema validations passed")
+          PY
