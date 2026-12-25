@@ -18,6 +18,6 @@ OAW_GITHUB_TOKEN=... python hq/hq-tools/deployment-providers/git-kit-issued/bin/
   --publish-github --execute
 ```
 
-Instance CI (not this OS repo): `commission-kit-validate.yml` and `commission-kit-publish.yml` live in the instance checkout. OS CI is `.github/workflows/os-selfcheck.yml`.
+Instance CI (not this OS repo): `commission-kit-validate.yml` and `commission-kit-publish.yml` live in the instance checkout. OS CI is `.github/workflows/oaw-selfcheck.yml`.
 
 Status: **mvp5_track_c** (MVP5.12 + injected-token GitHub publish).

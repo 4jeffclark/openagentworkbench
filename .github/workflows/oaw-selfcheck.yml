@@ -1,5 +1,5 @@
 # OS-level self-checks (no instance tree required).
-name: os-selfcheck
+name: oaw-selfcheck
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
       - "foundry/schemas/**"
       - "oaw.os.yaml"
       - "templates/instance/**"
-      - ".github/workflows/os-selfcheck.yml"
+      - ".github/workflows/oaw-selfcheck.yml"
   pull_request:
     paths:
       - "hq/hq-tools/**"
@@ -17,7 +17,7 @@ on:
       - "foundry/schemas/**"
       - "oaw.os.yaml"
       - "templates/instance/**"
-      - ".github/workflows/os-selfcheck.yml"
+      - ".github/workflows/oaw-selfcheck.yml"
   workflow_dispatch:
 
 jobs:
