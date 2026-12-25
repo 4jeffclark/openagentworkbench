@@ -1,0 +1,66 @@
+# Cursor runtime adapter — issued seats (MVP5 Track C).
+
+name: cursor
+version: 0.1.0
+runtime: cursor
+forged_archetype: hqops
+status: mvp5_track_c
+
+operability:
+  supported:
+    - issued
+  profiles:
+    issued:
+      commissionMode: claim
+      hqCommissionDialogue: absent
+      secretInject: claim_time
+      proof: human_guided_or_attest
+      materializeFilesSink: commission_kit
+
+featuresProvided:
+  - persistent_workspace
+  - config_file_materialization
+  - env_or_secretref_injection
+
+featuresUnmetUnlessLicensed:
+  - operator_web_ui
+  - operator_cli
+  - scripted_chat
+
+featureNotes:
+  operator_web_ui: "Absent — human-guided prove in IDE; no HQ web Control UI"
+  operator_cli: "Absent — no OAW operator CLI commission path on issued seat"
+  scripted_chat: "Absent on HQ path — claim-time human smoke / optional attest"
+
+pathwayInventory:
+  issued:
+    - git_kit_distribution
+    - claim_time_secret_inject
+    - human_guided_prove
+
+primitives:
+  - materializeFiles
+  - validate
+
+primitive_status:
+  installRuntime: not_applicable_issued_seat
+  commissionSmoke: absent_human_guided
+  exportState: stub
+  importState: stub
+
+inputs:
+  forged: forge/ops/agents-forged/hqops/forged-agent.json
+
+outputs:
+  kit_staging: hq/ops/runtime/cursor/kits/
+
+commands:
+  issue_kit: hq/hq-tools/runtime-adapters/cursor/bin/issue-kit.py
+  validate_kit: hq/hq-tools/runtime-adapters/cursor/bin/validate-kit.py
+  claim_kit: hq/hq-tools/runtime-adapters/cursor/bin/claim-kit.py
+  orchestrate_issue: hq/hq-tools/control-plane/deploy/bin/issue-cursor-seat.py
+
+notes: >
+  materializeFiles sink is a commission kit, not SSH host write.
+  git-kit-issued publishes contentHash (+ optional local git commit).
+  Live GitHub push is operator-owned. Claim refuses OAW OS or instance tree overlay.

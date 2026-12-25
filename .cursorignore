@@ -1,0 +1,5 @@
+# Cursor indexing exclusions
+**/vault/**
+**/*.7z
+**/.env
+**/.env.*

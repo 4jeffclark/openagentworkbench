@@ -1,0 +1,7 @@
+kind: oaw.os
+schemaVersion: "0.1.0"
+name: open-agent-workbench
+description: >
+  Marker for the Open Agent Workbench OS checkout. HQ tools discover this
+  directory as OAW_OS_ROOT (or walk parents until this file is found).
+  Instance state lives in a separate tree marked by oaw.instance.yaml.

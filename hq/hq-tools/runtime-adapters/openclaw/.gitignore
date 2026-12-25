@@ -1,0 +1,8 @@
+# Adapter local outputs (rendered staging + receipts)
+out/
+staging/
+
+# Local bindings copies (machine paths); keep *.example.json tracked
+bindings/*.json
+!bindings/*.example.json
+

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/mediation-result.schema.json",
+  "title": "Placement compatibility mediation result",
+  "description": "MVP5.5 — explicit outcome of allowed placement × adapter capability × provider feasibility (or author-forbidden placement). No silent degradation outside an allowed placement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "outcome",
+    "placementRowId",
+    "runtime",
+    "provider",
+    "reasons"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "compatible",
+        "compatible-with-approved-degradation",
+        "incompatible"
+      ]
+    },
+    "placementRowId": { "type": "string" },
+    "archetypeId": { "type": "string" },
+    "runtime": {
+      "type": "string",
+      "enum": ["openclaw", "hermes", "cursor"]
+    },
+    "provider": { "type": "string" },
+    "resolvedAxes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "infrastructureTenancy": {
+          "type": "string",
+          "enum": ["operator-tenant", "customer-tenant"]
+        },
+        "hqOperability": {
+          "type": "string",
+          "enum": ["managed", "issued"]
+        },
+        "capabilityFidelity": {
+          "type": "string",
+          "enum": ["full", "approved-degradation"]
+        },
+        "uxPresence": {
+          "type": "string",
+          "enum": ["field", "seat"]
+        }
+      }
+    },
+    "unmetFeatures": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "licensedDegradationsApplied": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

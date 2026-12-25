@@ -1,0 +1,86 @@
+# MVP3 OpenClaw adapter — CLI-first materialization (3.2/3.3) + state stubs (3.4) + spiral-exit proofs (3.5)
+# MVP5.1/5.4 — operability.supported + pathway inventory (managed field).
+# Do not add hidden-config-json / HQ merge-patch inventories here.
+
+name: openclaw
+version: 0.2.0
+runtime: openclaw
+forged_archetype: baseline
+status: mvp5_track_a
+
+operability:
+  supported:
+    - managed
+  profiles:
+    managed:
+      commissionMode: push
+      hqCommissionDialogue: allowed
+      secretInject: hq
+      proof: hq_observed
+      materializeFilesSink: ssh_host_write
+
+# Features this adapter provides for mediation (semantic map may substitute surfaces).
+featuresProvided:
+  - persistent_workspace
+  - scripted_chat
+  - config_file_materialization
+  - env_or_secretref_injection
+  - operator_web_ui
+  - operator_cli
+
+# Named surfaces that are substituted but still count as provided (not unmet).
+featureNotes:
+  operator_web_ui: "OpenClaw Control UI (HTTPS) on managed path"
+  operator_cli: "OpenClaw CLI on managed path"
+
+pathwayInventory:
+  managed:
+    - official_runtime_install
+    - ssh_host_materialize
+    - filesystem_persona
+    - openbao_secret_inject
+    - connectivity_enactment
+    - hq_commission_smoke
+    - hq_commission_suite
+
+primitives:
+  - installRuntime
+  - provisionHostRequirements
+  - configureRuntime
+  - materializeFiles
+  - validate
+  - commissionSmoke
+  # MVP3.4 — declared stubs; enactment deferred to Release Spiral R4
+  - exportState
+  - importState
+
+primitive_status:
+  exportState: stub
+  importState: stub
+
+enactment:
+  runtime_install: official_install_sh   # Appendix E: openclaw.ai/install.sh --no-prompt --no-onboard
+  host_tls: caddy_tls_internal           # forge-independent default; bindings publicHttpsOrigin
+  device_pairing: openclaw_devices_approve  # auto-approve pending; no dangerouslyDisableDeviceAuth
+  runtime_config: openclaw_cli           # onboard / config set / config validate
+  persona_context: filesystem            # IDENTITY.md / SOUL.md / AGENTS.md
+  connectivity: forged_classes_via_openbao_ssh  # hq_administration + oaw_employee_sysadmin → lib/connectivity.py
+  secrets_support: openbao_approle       # field SSH inject + agent ops key; never in forge/cast
+  config_patch_inventory: forbidden_in_mvp3_2
+  state_continuity: stub_declared_mvp3_4  # OpenClaw→OpenClaw only; live migrate = R4
+  hq_local_materialize: proven_mvp3_5    # omit viaSsh on hq-host; temporary ~/ checkout
+
+inputs:
+  forged: forge/ops/agents-forged/baseline/forged-agent.json
+  bindings: hq/hq-tools/runtime-adapters/openclaw/bindings/*.json
+
+outputs:
+  staging: hq/ops/runtime/openclaw/staging/
+  receipt: hq/ops/runtime/openclaw/receipts/
+
+state_contracts:
+  export: state-export/
+  import: state-import/
+  family: openclaw
+  like_runtime_only: true
+  normative_live_migration: R4

@@ -1,0 +1,11 @@
+kind: oaw.instance
+schemaVersion: "0.1.0"
+name: Open Agent Workbench
+os:
+  repository: https://github.com/4jeffclark/openagentworkbench
+  # Pin the OS commit this instance was commissioned against.
+  commit: ""
+description: >
+  Marker for an Open Agent Workbench instance checkout. HQ tools discover this
+  directory as OAW_INSTANCE_ROOT (or walk parents until this file is found).
+  The top-level name field is the operator brand read by instance_name().

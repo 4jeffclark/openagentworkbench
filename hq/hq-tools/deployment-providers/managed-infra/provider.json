@@ -1,0 +1,15 @@
+{
+  "name": "managed-infra",
+  "version": "0.3.0",
+  "status": "mvp5_track_b",
+  "tenancySupported": [
+    "operator-tenant"
+  ],
+  "operabilitySupported": [
+    "managed"
+  ],
+  "sinks": [
+    "host_assume_preprovisioned"
+  ],
+  "notes": "MVP5.6 revised: humans preprovision LXC and add/retire inventory rows. Provider assumes hosts from compute inventory and may update status/slots only. Hypervisor (Proxmox) create/destroy deferred to Release."
+}

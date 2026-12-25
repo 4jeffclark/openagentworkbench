@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/deployment-request.schema.json",
+  "title": "HQ deployment request",
+  "description": "MVP5.3 — outcome-oriented intake plus HQ route choices. Selected allowed placement carries axes; request adds runtime, provider, LiteLLM model, and integrations. No secret values. selectedPlacementRowId must reference allowedPlacements (not forbiddenPlacements).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "requestId",
+    "outcomeNeed",
+    "archetypeId",
+    "selectedPlacementRowId",
+    "runtime",
+    "provider",
+    "inference"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable request id for lineage and boards."
+    },
+    "outcomeNeed": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Customer/operator need in outcome language (not a stack menu)."
+    },
+    "archetypeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "forgedRef": {
+      "type": "string",
+      "description": "Repo-relative path to forged-agent.json (optional pointer)."
+    },
+    "selectedPlacementRowId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Must match a rowId in the forged allowedPlacements list."
+    },
+    "runtime": {
+      "type": "string",
+      "enum": ["openclaw", "hermes", "cursor"],
+      "description": "Runtime adapter choice (not a placement axis)."
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Deployment provider id (e.g. managed-infra, git-kit-issued)."
+    },
+    "integrations": {
+      "type": "array",
+      "description": "Named integration intents for this deploy. Empty until later spirals fill the catalog.",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["litellmModelId"],
+      "description": "Per-agent model selection stays in HQ (never in casts).",
+      "properties": {
+        "litellmModelId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "LiteLLM virtual model id to bind at commission."
+        },
+        "fallbackModelIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "mediationRef": {
+      "type": "string",
+      "description": "Optional path/id of a mediation result artifact that approved this route."
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

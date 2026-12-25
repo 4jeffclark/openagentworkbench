@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/deploy-lineage.schema.json",
+  "title": "Managed-field deploy lineage",
+  "description": "MVP5.10 — materialization lineage including selected allowed placement row id and resolved axes snapshot. No secret values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "artifactStamp",
+    "archetypeId",
+    "selectedPlacementRowId",
+    "resolvedAxes",
+    "runtime",
+    "provider",
+    "mediation",
+    "host"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "spiral": { "type": "string" },
+    "kind": { "const": "managed_field_deploy_lineage" },
+    "timestamp": { "type": "string" },
+    "artifactStamp": { "type": "string" },
+    "dryRun": { "type": "boolean" },
+    "requestId": { "type": "string" },
+    "outcomeNeed": { "type": "string" },
+    "archetypeId": { "type": "string" },
+    "forgedVersion": { "type": "string" },
+    "selectedPlacementRowId": { "type": "string" },
+    "resolvedAxes": {
+      "type": "object",
+      "description": "Denormalized audit snapshot from the selected allowed placement row. Request still selects via row id only.",
+      "additionalProperties": false,
+      "required": [
+        "infrastructureTenancy",
+        "hqOperability",
+        "capabilityFidelity"
+      ],
+      "properties": {
+        "infrastructureTenancy": {
+          "type": "string",
+          "enum": ["operator-tenant", "customer-tenant"]
+        },
+        "hqOperability": {
+          "type": "string",
+          "enum": ["managed", "issued"]
+        },
+        "capabilityFidelity": {
+          "type": "string",
+          "enum": ["full", "approved-degradation"]
+        },
+        "uxPresence": {
+          "type": "string",
+          "enum": ["field", "seat"]
+        },
+        "licensedDegradations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "runtime": { "type": "string", "enum": ["openclaw", "hermes"] },
+    "provider": { "type": "string" },
+    "inference": { "type": "object" },
+    "mediation": { "type": "object" },
+    "host": { "type": "object" },
+    "bindingsPath": { "type": "string" },
+    "adapterReceiptPath": { "type": ["string", "null"] },
+    "approvalBoundary": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}

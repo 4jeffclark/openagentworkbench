@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/deployment-provider.schema.json",
+  "title": "HQ deployment provider manifest",
+  "description": "MVP5.4 — providers own tenancy sinks (host assume / kit publish; host_provision reserved for Release hypervisor automation). Distinct from runtime adapters.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "version",
+    "tenancySupported",
+    "operabilitySupported",
+    "sinks"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "type": "string",
+      "description": "Implementation status label (e.g. contract_only, mvp5_track_b)."
+    },
+    "tenancySupported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["operator-tenant", "customer-tenant"]
+      },
+      "uniqueItems": true
+    },
+    "operabilitySupported": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": ["managed", "issued"]
+      },
+      "uniqueItems": true
+    },
+    "sinks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "host_provision",
+          "host_assume_preprovisioned",
+          "commit_locked_commission_kit"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "notes": { "type": "string" }
+  }
+}

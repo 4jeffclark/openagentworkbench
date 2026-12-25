@@ -1,0 +1,36 @@
+# .gitignore for Open Agent Workbench
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.env
+.venv/
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local environment
+.env.local
+.env.*.local
+
+# Generated instance overlays if someone runs tools in a combined tree
+hq/ops/runtime/
+hq/ops/lineage/
+**/.oaw/

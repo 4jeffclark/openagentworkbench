@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/issued-kit-lineage.schema.json",
+  "title": "Issued-seat kit lineage",
+  "description": "MVP5.12 — commit-locked commission kit lineage for Cursor issued seats. No secret values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "artifactStamp",
+    "archetypeId",
+    "instanceId",
+    "selectedPlacementRowId",
+    "resolvedAxes",
+    "runtime",
+    "provider",
+    "mediation",
+    "kit"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "spiral": { "type": "string" },
+    "kind": { "const": "issued_seat_kit_lineage" },
+    "timestamp": { "type": "string" },
+    "artifactStamp": { "type": "string" },
+    "dryRun": { "type": "boolean" },
+    "requestId": { "type": "string" },
+    "outcomeNeed": { "type": "string" },
+    "archetypeId": { "type": "string" },
+    "forgedVersion": { "type": "string" },
+    "instanceId": { "type": "string" },
+    "selectedPlacementRowId": { "type": "string" },
+    "resolvedAxes": { "type": "object" },
+    "runtime": { "const": "cursor" },
+    "provider": { "const": "git-kit-issued" },
+    "inference": { "type": "object" },
+    "mediation": { "type": "object" },
+    "kit": {
+      "type": "object",
+      "required": ["kitDir", "contentHash"],
+      "properties": {
+        "kitDir": { "type": "string" },
+        "contentHash": { "type": ["string", "null"] },
+        "resolvedCommit": { "type": ["string", "null"] },
+        "repoUrl": { "type": ["string", "null"] }
+      }
+    },
+    "bindingsPath": { "type": "string" },
+    "approvalBoundary": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}

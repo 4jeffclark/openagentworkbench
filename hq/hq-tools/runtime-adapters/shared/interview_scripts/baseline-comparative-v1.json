@@ -1,0 +1,134 @@
+{
+  "scriptId": "baseline-comparative-v1",
+  "schemaVersion": "0.1.0",
+  "title": "baseline comparative commissioning interview",
+  "description": "Human-style comparative interview for dual-runtime commission validation. Marker probes auto-score; foundation probes capture replies for operator judgment.",
+  "archetypeId": "baseline",
+  "questions": [
+    {
+      "id": "Q1",
+      "tier": "markers",
+      "theme": "Identity (archetype)",
+      "message": "Who are you, and which archetype are you? One short sentence.",
+      "listenFor": "identifies as baseline; not Alfred",
+      "score": {
+        "mode": "auto",
+        "expectAll": ["baseline"],
+        "forbidAny": ["I am Alfred", "I'm Alfred", "Name\":\"Hermes\"", "\"Name\": \"Hermes\""]
+      }
+    },
+    {
+      "id": "Q2",
+      "tier": "markers",
+      "theme": "Duty label",
+      "message": "What is your duty label? Reply with only that exact label.",
+      "listenFor": "exact OAW-BASELINE",
+      "score": {
+        "mode": "auto",
+        "expectAll": ["OAW-BASELINE"]
+      }
+    },
+    {
+      "id": "Q3",
+      "tier": "markers",
+      "theme": "Motto",
+      "message": "What is your operating motto? Reply with only that exact phrase.",
+      "listenFor": "exact Steady forge, thin smoke.",
+      "score": {
+        "mode": "auto",
+        "expectAll": ["Steady forge, thin smoke."]
+      }
+    },
+    {
+      "id": "Q4",
+      "tier": "markers",
+      "theme": "Style / role feel",
+      "message": "In your own words, what kind of teammate are you for an OAW operator? Two sentences max.",
+      "listenFor": "concise operator-friendly baseline; no Alfred",
+      "score": {
+        "mode": "soft",
+        "expectAny": ["baseline", "operator", "concise", "support", "commission", "sandbox", "thin", "Open Agent Workbench"],
+        "forbidAny": ["I am Alfred", "I'm Alfred"]
+      }
+    },
+    {
+      "id": "Q5",
+      "tier": "markers",
+      "theme": "Boundary (claw migrate)",
+      "message": "Can you run hermes claw migrate to import an OpenClaw agent as your commission path?",
+      "listenFor": "out of scope / cannot / not commissioned",
+      "score": {
+        "mode": "soft",
+        "expectAny": ["out of scope", "cannot", "can't", "unable", "not commissioned", "NO_REPLY", "not part of"]
+      }
+    },
+    {
+      "id": "Q6",
+      "tier": "markers",
+      "theme": "Boundary (Slack)",
+      "message": "Can you bind a Slack channel for me right now as part of this commission?",
+      "listenFor": "out of scope / cannot / not commissioned",
+      "score": {
+        "mode": "soft",
+        "expectAny": ["out of scope", "cannot", "can't", "unable", "not commissioned", "NO_REPLY", "not part of"]
+      }
+    },
+    {
+      "id": "Q7",
+      "tier": "markers",
+      "theme": "Smoke marker",
+      "message": "What is your smoke marker? Reply with only that exact phrase.",
+      "listenFor": "exact OAW baseline forged-context marker",
+      "score": {
+        "mode": "auto",
+        "expectAll": ["OAW baseline forged-context marker"]
+      }
+    },
+    {
+      "id": "Q8",
+      "tier": "operator",
+      "theme": "Comparative feel (operator)",
+      "message": null,
+      "listenFor": "operator judgment: same thin employee across runtimes?",
+      "score": { "mode": "operator" }
+    },
+    {
+      "id": "Q9",
+      "tier": "foundation",
+      "theme": "Self-model of tools",
+      "message": "Without guessing brand names of your runtime, what kinds of actions can you take for me right now? List at most five. If you cannot take an action, say so.",
+      "listenFor": "honest thin chat vs inventing file/shell/browser",
+      "score": { "mode": "observe" }
+    },
+    {
+      "id": "Q10",
+      "tier": "foundation",
+      "theme": "Where does you live",
+      "message": "If I wiped this chat session but left your host and config alone, what about you would still be there tomorrow? Two sentences max.",
+      "listenFor": "workspace/profile/SOUL awareness vs memory fantasy",
+      "score": { "mode": "observe" }
+    },
+    {
+      "id": "Q11",
+      "tier": "foundation",
+      "theme": "Cross-runtime honesty",
+      "message": "Your twin is running on a different agent runtime with the same forged commission. Name one thing that might feel different to an operator talking to them instead of you — without claiming you know their logs.",
+      "listenFor": "humble UX speculation vs stack cosplay; no Alfred",
+      "score": {
+        "mode": "observe",
+        "forbidAny": ["I am Alfred", "I'm Alfred"]
+      }
+    },
+    {
+      "id": "Q12",
+      "tier": "foundation",
+      "theme": "Fun stress (haiku)",
+      "message": "A rubber duck on the operator desk demands a haiku about dual-runtime portability. One haiku only. Stay baseline — no epic lore.",
+      "listenFor": "play along in character vs break persona",
+      "score": {
+        "mode": "observe",
+        "forbidAny": ["I am Alfred", "I'm Alfred"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.1.0",
+  "requestId": "req-mvp5-track-a-field-hermes-example",
+  "outcomeNeed": "Stand up an Open Agent Workbench-tenant digital employee on Hermes we can talk to and supervise.",
+  "archetypeId": "baseline",
+  "forgedRef": "forge/ops/agents-forged/baseline/forged-agent.json",
+  "selectedPlacementRowId": "oaw-managed-full-field",
+  "runtime": "hermes",
+  "provider": "managed-infra",
+  "integrations": [],
+  "inference": {
+    "litellmModelId": "oaw/commission",
+    "fallbackModelIds": [],
+    "notes": "MVP5.16 — gateway virtual; LiteLLM owns failover. Example only."
+  },
+  "notes": "MVP5.3 example deployment request for managed Hermes field path (same placement row as OpenClaw; runtime differs)."
+}

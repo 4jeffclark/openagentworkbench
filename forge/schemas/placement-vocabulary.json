@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/placement-vocabulary.json",
+  "title": "Open Agent Workbench placement vocabulary",
+  "description": "Shared Forge↔HQ placement tokens. Author/Forge/HQ use these; customers speak outcomes, not stack jargon. Tenancy is operator tenant vs customer tenant. Runtime (openclaw|hermes|cursor) is an adapter choice, not an axis.",
+  "$defs": {
+    "infrastructureTenancy": {
+      "type": "string",
+      "enum": ["operator-tenant", "customer-tenant"],
+      "description": "Whose infrastructure hosts the compute substrate (operator tenant vs customer tenant). Not a hypervisor brand. hybrid reserved for later."
+    },
+    "hqOperability": {
+      "type": "string",
+      "enum": ["managed", "issued"],
+      "description": "How HQ commissions and proves the instance. reach-brokered reserved for later."
+    },
+    "capabilityFidelity": {
+      "type": "string",
+      "enum": ["full", "approved-degradation"],
+      "description": "Licensed capability posture on an allowed placement. Forbidden placements are a separate list (forbiddenPlacements), not a fidelity token. Mediation may still return incompatible."
+    },
+    "uxPresence": {
+      "type": "string",
+      "enum": ["field", "seat"],
+      "description": "Optional catalog label (not a mediation axis)."
+    },
+    "mediationOutcome": {
+      "type": "string",
+      "enum": [
+        "compatible",
+        "compatible-with-approved-degradation",
+        "incompatible"
+      ]
+    },
+    "runtimeId": {
+      "type": "string",
+      "enum": ["openclaw", "hermes", "cursor"],
+      "description": "Runtime adapter id. Not a placement axis."
+    },
+    "operabilityProfileManaged": {
+      "type": "object",
+      "description": "Derived profile when hqOperability=managed. Do not invent parallel axes.",
+      "properties": {
+        "commissionMode": { "const": "push" },
+        "hqCommissionDialogue": { "const": "allowed" },
+        "secretInject": { "const": "hq" },
+        "proof": { "const": "hq_observed" }
+      }
+    },
+    "operabilityProfileIssued": {
+      "type": "object",
+      "description": "Derived profile when hqOperability=issued.",
+      "properties": {
+        "commissionMode": { "const": "claim" },
+        "hqCommissionDialogue": { "const": "absent" },
+        "secretInject": { "const": "claim_time" },
+        "proof": { "const": "human_guided_or_attest" }
+      }
+    },
+    "castPlacementConstraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional cast-level placement intent (Foundry). Semantic only — no runtime ids, providers, or hosts. Forge allowedPlacements rows must satisfy the intersection of composed casts' allowed* sets unless provenance.placementOverride is set.",
+      "properties": {
+        "allowedOperability": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/hqOperability" },
+          "uniqueItems": true,
+          "description": "Operability modes this cast permits. Omitted = unconstrained on this axis."
+        },
+        "preferredOperability": {
+          "$ref": "#/$defs/hqOperability",
+          "description": "Soft hint for Forge/HQ; not a hard placement gate."
+        },
+        "allowedTenancy": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/infrastructureTenancy" },
+          "uniqueItems": true,
+          "description": "Tenancy modes this cast permits. Omitted = unconstrained."
+        },
+        "preferredTenancy": {
+          "$ref": "#/$defs/infrastructureTenancy",
+          "description": "Soft hint; not a hard placement gate."
+        },
+        "allowedUxPresence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/uxPresence" },
+          "uniqueItems": true,
+          "description": "UX presence labels this cast permits. Omitted = unconstrained."
+        },
+        "preferredUxPresence": {
+          "$ref": "#/$defs/uxPresence",
+          "description": "Soft hint; not a hard placement gate."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Author guidance only."
+        }
+      }
+    },
+    "allowedPlacementRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rowId",
+        "infrastructureTenancy",
+        "hqOperability",
+        "capabilityFidelity",
+        "usefulness",
+        "customerOutcomeHint"
+      ],
+      "properties": {
+        "rowId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Stable id within the archetype. Never a runtime id."
+        },
+        "infrastructureTenancy": { "$ref": "#/$defs/infrastructureTenancy" },
+        "hqOperability": { "$ref": "#/$defs/hqOperability" },
+        "capabilityFidelity": { "$ref": "#/$defs/capabilityFidelity" },
+        "uxPresence": { "$ref": "#/$defs/uxPresence" },
+        "licensedDegradations": {
+          "type": "array",
+          "description": "When capabilityFidelity is approved-degradation: forged minRuntimeFeatures (or named surfaces) the author licenses as missing or substituted. Required non-empty for approved-degradation rows.",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "usefulness": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Author note: when this placement is the right tool."
+        },
+        "customerOutcomeHint": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain-language outcome phrasing for HQ/customer talk. No stack menu jargon."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "capabilityFidelity": { "const": "approved-degradation" } },
+            "required": ["capabilityFidelity"]
+          },
+          "then": {
+            "required": ["licensedDegradations"],
+            "properties": {
+              "licensedDegradations": { "minItems": 1 }
+            }
+          }
+        }
+      ]
+    },
+    "forbiddenPlacementRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rowId",
+        "infrastructureTenancy",
+        "hqOperability",
+        "reason"
+      ],
+      "description": "Author-declared placement that must not be commissioned for this employee.",
+      "properties": {
+        "rowId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "infrastructureTenancy": { "$ref": "#/$defs/infrastructureTenancy" },
+        "hqOperability": { "$ref": "#/$defs/hqOperability" },
+        "uxPresence": { "$ref": "#/$defs/uxPresence" },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why this placement is forbidden for this employee."
+        }
+      }
+    }
+  }
+}

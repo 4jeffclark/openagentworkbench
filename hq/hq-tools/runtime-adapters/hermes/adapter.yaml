@@ -1,0 +1,99 @@
+# MVP4 Hermes adapter — CLI-first materialization (4.0–4.8 proven)
+# MVP5.1/5.4 — operability.supported + pathway inventory (managed field).
+# Do not use hermes claw migrate on the managed Open Agent Workbench path.
+# Official install.sh only (pip/Homebrew unsupported legacy upstream).
+
+name: hermes
+version: 0.2.0
+runtime: hermes
+forged_archetype: baseline
+status: mvp5_track_a
+
+operability:
+  supported:
+    - managed
+  profiles:
+    managed:
+      commissionMode: push
+      hqCommissionDialogue: allowed
+      secretInject: hq
+      proof: hq_observed
+      materializeFilesSink: ssh_host_write
+
+featuresProvided:
+  - persistent_workspace
+  - scripted_chat
+  - config_file_materialization
+  - env_or_secretref_injection
+  - operator_cli
+
+featureNotes:
+  operator_cli: "Hermes CLI/doctor on managed path"
+  operator_web_ui: "Not provided — no OpenClaw-equivalent Control UI on managed Hermes path"
+
+pathwayInventory:
+  managed:
+    - official_runtime_install
+    - ssh_host_materialize
+    - filesystem_soul_md
+    - filesystem_agents_md
+    - openbao_secret_inject
+    - connectivity_enactment
+    - hq_commission_smoke
+    - hq_commission_suite
+
+hermes_pin:
+  # Proven MVP4.0 spike + MVP4.3 rematerialize on runtime-01
+  version: "0.19.0"
+  release_label: "2026.7.20"
+  upstream: "3f9944ba"
+  install_url: "https://hermes-agent.nousresearch.com/install.sh"
+
+primitives:
+  - installRuntime
+  - configureRuntime
+  - materializeFiles
+  - validate
+  - commissionSmoke
+  - exportState
+  - importState
+
+primitive_status:
+  exportState: stub
+  importState: stub
+  provisionHostRequirements: not_applicable_mvp4
+  approveDevices: not_applicable_mvp4
+
+enactment:
+  runtime_install: official_install_sh
+  runtime_config: hermes_cli
+  persona_context: filesystem_soul_md
+  ops_context: filesystem_agents_md
+  profile_isolation: hermes_profile
+  minimal_tools: tools_disable_cli
+  secrets_support: openbao_approle
+  connectivity: forged_classes_via_openbao_ssh
+  claw_migrate: forbidden_on_managed_path
+  operator_surface: cli_doctor
+  state_continuity: stub_declared_mvp4_6
+  hq_local_materialize: proven_mvp4_3
+
+inputs:
+  forged: forge/ops/agents-forged/baseline/forged-agent.json
+  bindings: hq/hq-tools/runtime-adapters/hermes/bindings/*.json
+
+outputs:
+  staging: hq/ops/runtime/hermes/staging/
+  receipt: hq/ops/runtime/hermes/receipts/
+
+capability_profile: capability-profile.md
+semantic_map: semantic-map.md
+neutrality_stress: neutrality-stress.md
+degradation_matrix: degradation-matrix.md
+
+state_contracts:
+  export: state-export/
+  import: state-import/
+  family: hermes
+  like_runtime_only: true
+  normative_live_migration: R4

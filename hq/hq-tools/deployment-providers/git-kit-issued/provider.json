@@ -1,0 +1,16 @@
+{
+  "name": "git-kit-issued",
+  "version": "0.2.0",
+  "status": "mvp5_track_c",
+  "tenancySupported": [
+    "customer-tenant",
+    "operator-tenant"
+  ],
+  "operabilitySupported": [
+    "issued"
+  ],
+  "sinks": [
+    "commit_locked_commission_kit"
+  ],
+  "notes": "MVP5.12+. Publishes contentHash + optional local git resolvedCommit. GitHub create/push via injected OAW_GITHUB_TOKEN/GITHUB_TOKEN (dry-run plan by default; --execute to push). Never store tokens in kit or git. Adapter owns projection content; claim-time inject owns secret values."
+}

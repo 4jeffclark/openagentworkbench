@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0.1.0",
+  "requestId": "req-mvp5-track-a-field-oc-example",
+  "outcomeNeed": "Stand up an operator-hosted digital employee we can talk to and supervise without me running the host.",
+  "archetypeId": "baseline",
+  "forgedRef": "forge/ops/agents-forged/baseline/forged-agent.json",
+  "selectedPlacementRowId": "oaw-managed-full-field",
+  "runtime": "openclaw",
+  "provider": "managed-infra",
+  "integrations": [],
+  "inference": {
+    "litellmModelId": "oaw/commission",
+    "fallbackModelIds": [],
+    "notes": "MVP5.16 — gateway virtual; LiteLLM owns failover. Example only."
+  },
+  "notes": "MVP5.3 example deployment request for managed field path."
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "0.1.0",
+  "requestId": "req-mvp5-track-a-hqops-cursor-example",
+  "outcomeNeed": "Give me an HQ operations assistant in my own Cursor project so I can help test field automation.",
+  "archetypeId": "hqops",
+  "forgedRef": "forge/ops/agents-forged/hqops/forged-agent.json",
+  "selectedPlacementRowId": "hqops-customer-issued-degraded-seat",
+  "runtime": "cursor",
+  "provider": "git-kit-issued",
+  "integrations": [],
+  "inference": {
+    "litellmModelId": "oaw/commission",
+    "notes": "Example only — claim-time LiteLLM bind."
+  },
+  "notes": "MVP5.3 example deployment request for issued HQ-ops seat."
+}

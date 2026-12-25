@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/cast.schema.json",
+  "title": "Foundry cast",
+  "description": "Agent-agnostic role-shaped composition unit. Declares context, intelligence, connectivity, and optional placement intent. Never hosts, live model ids, protocols, OpenBao paths, providers, runtime ids, or secret values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "castId",
+    "version",
+    "kind",
+    "description",
+    "context",
+    "intelligence",
+    "connectivity"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "castId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["foundational", "specialist"]
+    },
+    "description": { "type": "string", "minLength": 1 },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principles"],
+      "properties": {
+        "style": { "type": "string" },
+        "principles": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "intelligence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minFidelityClass"],
+      "properties": {
+        "minFidelityClass": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "connectivity": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["hq_administration", "oaw_employee_sysadmin"]
+      },
+      "uniqueItems": true
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional placement posture intent. See forge/schemas/placement-vocabulary.json#/$defs/castPlacementConstraints.",
+      "properties": {
+        "allowedOperability": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["managed", "issued"]
+          },
+          "uniqueItems": true
+        },
+        "preferredOperability": {
+          "type": "string",
+          "enum": ["managed", "issued"]
+        },
+        "allowedTenancy": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["operator-tenant", "customer-tenant"]
+          },
+          "uniqueItems": true
+        },
+        "preferredTenancy": {
+          "type": "string",
+          "enum": ["operator-tenant", "customer-tenant"]
+        },
+        "allowedUxPresence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["field", "seat"]
+          },
+          "uniqueItems": true
+        },
+        "preferredUxPresence": {
+          "type": "string",
+          "enum": ["field", "seat"]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

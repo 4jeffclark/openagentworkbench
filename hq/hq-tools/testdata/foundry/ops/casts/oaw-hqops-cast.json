@@ -1,0 +1,31 @@
+{
+  "$schema": "../../schemas/cast.schema.json",
+  "castId": "oaw-hqops",
+  "version": "0.1.0",
+  "kind": "specialist",
+  "description": "HQ operations seat posture: issued claimable assistant for operators supervising OAW automation. Agent-agnostic — Forge names the seat (e.g. hqops). Tightens placement to issued + customer-tenant + seat; does not replace managed field employee casts.",
+  "context": {
+    "style": "Concise, direct, and operator-friendly. Prefer short factual replies and clear next steps for HQ operators.",
+    "principles": [
+      "Help operators test and supervise OAW field automation; do not pretend to be a managed field employee host.",
+      "Stay within commissioned HQ-ops authority; say when something is out of scope rather than improvising privileged platform action.",
+      "Prefer human-visible plain text when an operator is addressing you."
+    ]
+  },
+  "intelligence": {
+    "minFidelityClass": "conversational_reliable",
+    "notes": "Operator assistance seat. HQ selects concrete LiteLLM routes at issue/claim time."
+  },
+  "connectivity": [
+    "hq_administration"
+  ],
+  "placement": {
+    "allowedOperability": ["issued"],
+    "preferredOperability": "issued",
+    "allowedTenancy": ["customer-tenant"],
+    "preferredTenancy": "customer-tenant",
+    "allowedUxPresence": ["seat"],
+    "preferredUxPresence": "seat",
+    "notes": "Issued seat in the operator's environment. Not a managed field commission path."
+  }
+}

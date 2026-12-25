@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentworkbench.org/schemas/forged-agent-definition.schema.json",
+  "title": "Forged Agent Definition",
+  "description": "Runtime-neutral forged archetype (schemaVersion 0.4.0). Foundry/Forge declare intent (identity, context, intelligence, connectivity, compatibility, allowed/forbidden placements). HQ owns compound enactment and all secrets as support materials. Opacity of implementation is good; opacity of intent is not. Hostnames, live model ids/endpoints, protocols (SSH), OpenBao paths, Slack IDs, and secret values belong in HQ bindings — not here. Placement rows must not hard-code runtime ids.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "archetypeId",
+    "version",
+    "identity",
+    "context",
+    "intelligence",
+    "connectivity",
+    "compatibility",
+    "allowedPlacements",
+    "instanceState",
+    "provenance"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional JSON Schema reference for editor tooling."
+    },
+    "schemaVersion": {
+      "type": "string",
+      "const": "0.4.0",
+      "description": "Forged Agent Definition schema version for this iteration."
+    },
+    "archetypeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Stable archetype id (e.g. baseline, hqops)."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Semver of this forged artifact revision."
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["displayName", "role"],
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human-visible name the agent should recognize as its own."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Organizational or functional role in runtime-neutral language."
+        },
+        "summary": {
+          "type": "string",
+          "description": "One-line description of what this archetype is for."
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["principles"],
+      "properties": {
+        "style": {
+          "type": "string",
+          "description": "Interaction style guidance (thin; not a full persona suite)."
+        },
+        "principles": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Short behavioral principles projected into runtime context material."
+        },
+        "smokeMarker": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Distinctive phrase the agent should be able to affirm in conversational smoke (proves forge→adapter projection)."
+        }
+      }
+    },
+    "intelligence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minFidelityClass"],
+      "description": "What mind this employee needs (capability intent). Composed from cast intelligence. HQ selects concrete LiteLLM routes, providers, and credentials — never authored here.",
+      "properties": {
+        "minFidelityClass": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Semantic minimum intelligence/fidelity class (e.g. conversational_smoke_local)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Author guidance only. Do not put live model ids, gateway URLs, or credentials here."
+        }
+      }
+    },
+    "connectivity": {
+      "type": "array",
+      "description": "Primary connectivity capability classes this archetype requires (OAW intent vocabulary). HQ maps each class to a compound enactment (possibly multi-path) and derives any secrets as support.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "hq_administration",
+          "oaw_employee_sysadmin"
+        ],
+        "description": "hq_administration: this agent must be administrable by Open Agent Workbench HQ (inbound admin trust). oaw_employee_sysadmin: this agent may perform sysadmin against operator employee agents (outbound admin capability)."
+      },
+      "uniqueItems": true
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minRuntimeFeatures"],
+      "properties": {
+        "minRuntimeFeatures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "persistent_workspace",
+              "scripted_chat",
+              "config_file_materialization",
+              "env_or_secretref_injection",
+              "operator_web_ui",
+              "operator_cli"
+            ]
+          },
+          "description": "Features that must ALL be present (allOf). Use featureRequirements for anyOf / exactlyOneOf groups (e.g. operator web UI vs CLI)."
+        },
+        "featureRequirements": {
+          "type": "array",
+          "description": "Additional feature constraints beyond minRuntimeFeatures. each entry is exactly one of anyOf / allOf / exactlyOneOf.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "anyOf": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "persistent_workspace",
+                    "scripted_chat",
+                    "config_file_materialization",
+                    "env_or_secretref_injection",
+                    "operator_web_ui",
+                    "operator_cli"
+                  ]
+                },
+                "uniqueItems": true,
+                "description": "At least one listed feature must be provided."
+              },
+              "allOf": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "persistent_workspace",
+                    "scripted_chat",
+                    "config_file_materialization",
+                    "env_or_secretref_injection",
+                    "operator_web_ui",
+                    "operator_cli"
+                  ]
+                },
+                "uniqueItems": true,
+                "description": "Every listed feature must be provided."
+              },
+              "exactlyOneOf": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "persistent_workspace",
+                    "scripted_chat",
+                    "config_file_materialization",
+                    "env_or_secretref_injection",
+                    "operator_web_ui",
+                    "operator_cli"
+                  ]
+                },
+                "uniqueItems": true,
+                "description": "Exactly one listed feature must be provided."
+              }
+            },
+            "oneOf": [
+              { "required": ["anyOf"] },
+              { "required": ["allOf"] },
+              { "required": ["exactlyOneOf"] }
+            ]
+          }
+        }
+      }
+    },
+    "allowedPlacements": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Author-curated allowed placements for this forged employee (not a cartesian product of axes). Rows must not hard-code runtime ids. HQ selects a row from outcome need; mediation proves adapter×provider feasibility.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rowId",
+          "infrastructureTenancy",
+          "hqOperability",
+          "capabilityFidelity",
+          "usefulness",
+          "customerOutcomeHint"
+        ],
+        "properties": {
+          "rowId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "infrastructureTenancy": {
+            "type": "string",
+            "enum": ["operator-tenant", "customer-tenant"]
+          },
+          "hqOperability": {
+            "type": "string",
+            "enum": ["managed", "issued"]
+          },
+          "capabilityFidelity": {
+            "type": "string",
+            "enum": ["full", "approved-degradation"]
+          },
+          "uxPresence": {
+            "type": "string",
+            "enum": ["field", "seat"]
+          },
+          "licensedDegradations": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "uniqueItems": true
+          },
+          "usefulness": { "type": "string", "minLength": 1 },
+          "customerOutcomeHint": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "capabilityFidelity": { "const": "approved-degradation" }
+              },
+              "required": ["capabilityFidelity"]
+            },
+            "then": {
+              "required": ["licensedDegradations"],
+              "properties": {
+                "licensedDegradations": { "minItems": 1 }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "forbiddenPlacements": {
+      "type": "array",
+      "description": "Author-declared placements that must not be commissioned for this employee. Mediation of a forbidden rowId is always incompatible. Optional; empty/omitted means no explicit forbids beyond cast constraints.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rowId",
+          "infrastructureTenancy",
+          "hqOperability",
+          "reason"
+        ],
+        "properties": {
+          "rowId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "infrastructureTenancy": {
+            "type": "string",
+            "enum": ["operator-tenant", "customer-tenant"]
+          },
+          "hqOperability": {
+            "type": "string",
+            "enum": ["managed", "issued"]
+          },
+          "uxPresence": {
+            "type": "string",
+            "enum": ["field", "seat"]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Why this placement must not be used for this employee."
+          }
+        }
+      }
+    },
+    "instanceState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["migratable", "runtimeLocal", "nonCopyable"],
+      "description": "Sketch of instance-state classes. Export/import remains stubbed until later spirals.",
+      "properties": {
+        "migratable": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Like-runtime migratable state class labels (sketch)."
+        },
+        "runtimeLocal": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Runtime-local state class labels (sketch)."
+        },
+        "nonCopyable": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Non-copyable state (secret values, host-bound credentials, etc.). Values are never in this definition."
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spiral", "casts"],
+      "properties": {
+        "spiral": {
+          "type": "string",
+          "description": "Spiral that produced or last revised this forge (e.g. MVP5.2)."
+        },
+        "casts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["castId", "path"],
+            "properties": {
+              "castId": {
+                "type": "string",
+                "description": "Agent-agnostic cast id (e.g. oaw-employee), not an agent/archetype name."
+              },
+              "path": {
+                "type": "string",
+                "description": "Repo-relative path to the cast artifact."
+              }
+            }
+          }
+        },
+        "placementOverride": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Explicit Forge waiver when an allowed placement does not satisfy the intersection of cast placement.allowed* constraints. Required to pass check-allowed-placements when violations exist.",
+          "required": ["reason"],
+          "properties": {
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Why Forge deliberately allows a placement outside cast intersection."
+            },
+            "waivedAxes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "hqOperability",
+                  "infrastructureTenancy",
+                  "uxPresence"
+                ]
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "Composition notes; may record non-normative authored-against smoke models."
+        }
+      }
+    }
+  }
+}
